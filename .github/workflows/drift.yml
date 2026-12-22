@@ -15,7 +15,7 @@ jobs:
         with:
           fetch-depth: 0          # full history so origin/main is present for
                                   # baseline-source diffs + baseline-changed detection
-      - uses: Drift-CI/drift-ci@f782c3ee3563624402c9d949f6d0e78c09e58eb1
+      - uses: Drift-CI/drift-ci@f4251c722e0298edfae3cfe29764e49e8273c907
         with:
           provider: anthropic
           api-key: ${{ secrets.ANTHROPIC_API_KEY }}
