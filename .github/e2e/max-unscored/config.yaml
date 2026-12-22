@@ -1,0 +1,19 @@
+version: 1
+provider:
+  name: ollama
+  model: stub-model
+  baseUrl: http://127.0.0.1:11434
+judge:
+  provider: ollama
+  model: retired-judge
+  baseUrl: http://127.0.0.1:11434
+storage:
+  type: json-file
+thresholds:
+  regression: 0.10
+  alert: 0.20
+baseline:
+  source: branch
+concurrency: 2
+timeoutMs: 20000
+suite: suite.yaml

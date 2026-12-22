@@ -1,0 +1,23 @@
+version: 1
+id: e2e-max-unscored
+name: E2E max-unscored
+evaluators:
+  - exact-match
+cases:
+  - id: exact-red
+    input: Reply with the word red
+    expected: red
+  - id: exact-blue
+    input: Reply with the word blue
+    expected: blue
+  - id: exact-green
+    input: Reply with the word green
+    expected: green
+  - id: judged-refund
+    input: Explain the refund policy
+    expected: Refunds take five days.
+    evaluators: [llm-judge]
+  - id: judged-shipping
+    input: Explain the shipping policy
+    expected: Shipping takes two days.
+    evaluators: [llm-judge]

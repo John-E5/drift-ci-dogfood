@@ -1,0 +1,46 @@
+name: e2e-max-unscored
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  id-token: write   # keyless drift-ci.com sync
+
+jobs:
+  e2e:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: no limit, max-unscored: '', threshold: '', want: success }
+          - { name: limit 0, max-unscored: '0', threshold: '', want: failure }
+          - { name: invalid threshold, max-unscored: '', threshold: '10%', want: failure }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start llm-stub
+        run: |
+          npx -y llm-stub .github/e2e/max-unscored/stub.json > stub.log 2>&1 &
+          timeout 60 bash -c 'until curl -sf http://127.0.0.1:11434/api/tags > /dev/null; do sleep 1; done'
+      - uses: Drift-CI/drift-ci@v1
+        id: drift
+        continue-on-error: true
+        with:
+          provider: ollama
+          suite: .github/e2e/max-unscored/suite.yaml
+          config: .github/e2e/max-unscored/config.yaml
+          max-unscored: ${{ matrix.max-unscored }}
+          threshold: ${{ matrix.threshold }}
+          post-comment: 'false'
+          dashboard-url: https://drift-ci.com
+      - name: Check the result
+        run: |
+          echo "outcome: ${{ steps.drift.outcome }}, wanted: ${{ matrix.want }}"
+          [ "${{ steps.drift.outcome }}" = "${{ matrix.want }}" ]
