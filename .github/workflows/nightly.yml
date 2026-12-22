@@ -24,3 +24,4 @@ jobs:
           post-comment: 'false'
           dashboard-url: https://drift-ci.com
           fail-on-regression: 'true'
+          max-unscored: '0'       # every case must be scored, or the night proves less than it seems to
