@@ -1,0 +1,9 @@
+{
+  "responses": {
+    "Reply with the word red": ["red"],
+    "Reply with the word blue": ["blue"],
+    "Reply with the word green": ["green"],
+    "Explain the refund policy": ["Refunds take five days."],
+    "Explain the shipping policy": ["Shipping takes two days."]
+  }
+}
