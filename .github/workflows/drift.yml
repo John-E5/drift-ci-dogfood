@@ -27,3 +27,5 @@ jobs:
           # The action reads process.env.GITHUB_TOKEN to post the PR comment.
           # Without this the comment is silently skipped.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - if: always()
+        run: grep -oE 'message="[^"]*"' "$RUNNER_TEMP/drift-junit.xml" | sort | uniq -c | head -5
